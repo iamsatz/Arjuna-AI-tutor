@@ -88,14 +88,19 @@ after logging in locally). Re-verify with `/api/health` once set.
 
 ## Workflow (standing, applies every session)
 
-1. Automated checks: `npx tsc --noEmit` + `npm run build` must be clean.
-2. Live click-through: drive the actual dev server (preview tools) through the
-   real user flow the session touched, inspect network requests/responses —
+1. Work on a branch (`claude/<session-slug>`), never on `main`.
+2. Automated checks: `npx tsc --noEmit` + `npm run build` must be clean.
+3. Live click-through: drive the actual dev server (preview tools) through the
+   real user flow the session touched, inspect network requests/responses,
    not just "it compiles."
-3. Direct push to `main` (Vercel auto-deploys) so your existing production
-   links (arjuna-ai-tutor.vercel.app/*) reflect the change — no new preview URLs.
-4. After push: a short checklist message — what changed, which of your existing
-   links to open, what to tap/check.
+4. Owner reviews on the local dev server. Wait for their OK.
+5. Push the branch, open a PR, and after the OK merge it on GitHub
+   (`gh pr merge --merge --delete-branch`). Vercel deploys `main`, so the
+   existing production links (arjuna-ai-tutor.vercel.app/*) reflect the change.
+   Never push to `main` directly: alpha families use production, and a PR
+   keeps every change reviewable and easy to revert.
+6. After merge: a short checklist message: what changed, which of your
+   existing links to open, what to tap/check.
 
 ## Session detail
 
