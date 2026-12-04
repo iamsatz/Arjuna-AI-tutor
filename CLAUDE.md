@@ -48,6 +48,7 @@ There is no test suite and no ESLint config (`npm run lint` would prompt to crea
 - Server routes resolve the Gemini key with `resolveGeminiKey` / `geminiKeyFromValue` (`lib/resolveApiKey.ts`): body key, then header, then `GEMINI_API_KEY`.
 - Errors shown to kids and parents go through `lib/userErrors.ts` (friendly copy, never mention `.env.local`). Log the real error in dev with `logDevError` (`lib/devLog.ts`).
 - Phase flag: `NEXT_PUBLIC_ARJUNA_PHASE` (`v0` or `alpha`, read via `lib/phase.ts`).
+- Git: one branch per session, owner review on the local dev server, then a PR merged on GitHub. Never push to `main` directly (Vercel deploys it to the alpha families). Steps in `docs/SESSIONS.md` (Workflow).
 - Never put real key values in committed files. Set production env vars in the Vercel dashboard.
 - AI provider stays Gemini (free tier matters for the alpha families). See the 2026-07-07 decision in `docs/SESSIONS.md` before proposing a switch.
 
